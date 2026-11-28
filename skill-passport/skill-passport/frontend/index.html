@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="SkillPassport — AI-Powered Skill Verification & Internship Management Platform aligned with NEP 2020" />
+  <meta name="theme-color" content="#060912" />
+  <title>SkillPassport — AI Internship & Skill Platform</title>
+
+  <!-- Preconnect to Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" />
+
+  <!-- QR Code Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <!-- Chart.js for analytics -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- ════════════════════════════════════════════
+       NAVBAR
+  ════════════════════════════════════════════ -->
+  <nav class="navbar" id="navbar">
+    <div class="navbar-inner">
+      <!-- Brand -->
+      <div class="navbar-brand">
+        <div class="brand-logo">
+          <i class="fa-solid fa-passport"></i>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">SkillPassport</span>
+          <span class="brand-tagline">NEP 2020 Compliant Platform</span>
+        </div>
+      </div>
+
+      <!-- Desktop Nav Tabs -->
+      <div class="navbar-center" id="navbar-tabs"></div>
+
+      <!-- Right Section -->
+      <div class="navbar-right">
+        <!-- Online indicator -->
+        <div class="api-status-dot" id="api-status-dot" title="Checking API..."></div>
+
+        <!-- User pill (shown when logged in) -->
+        <div class="user-pill" id="user-pill" style="display:none;">
+          <div class="user-avatar-sm" id="user-avatar-sm"></div>
+          <div class="user-info-sm">
+            <span class="user-name-sm" id="user-name-sm">User</span>
+            <span class="role-badge" id="role-badge-nav">Student</span>
+          </div>
+        </div>
+
+        <!-- Logout button -->
+        <button class="btn-ghost btn-icon" id="logout-btn" style="display:none;" title="Logout">
+          <i class="fa-solid fa-right-from-bracket"></i>
+        </button>
+
+        <!-- Mobile hamburger -->
+        <button class="hamburger" id="hamburger-btn" aria-label="Open Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ════════════════════════════════════════════
+       MOBILE NAV DRAWER
+  ════════════════════════════════════════════ -->
+  <div class="mobile-drawer" id="mobile-drawer" role="dialog" aria-label="Navigation Menu">
+    <div class="mobile-drawer-header">
+      <span><i class="fa-solid fa-passport" style="color:var(--primary);margin-right:6px;"></i> Navigation</span>
+      <button class="btn-ghost btn-icon" id="close-drawer" aria-label="Close Menu">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    <div id="mobile-tabs-container"></div>
+
+    <!-- Mobile user info -->
+    <div class="divider"></div>
+    <div id="mobile-user-info" style="display:none; padding: 8px 4px;">
+      <div class="flex-row mb-3">
+        <div class="user-avatar-sm" id="mobile-avatar" style="width:38px;height:38px;font-size:0.9rem;"></div>
+        <div>
+          <div style="font-weight:600;font-size:0.9rem;" id="mobile-name"></div>
+          <div style="font-size:0.74rem;color:var(--text-muted);" id="mobile-email"></div>
+        </div>
+      </div>
+      <button class="btn-ghost btn-full" id="mobile-logout-btn" style="justify-content:flex-start;gap:10px;">
+        <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+      </button>
+    </div>
+  </div>
+  <div class="drawer-overlay" id="drawer-overlay"></div>
+
+  <!-- ════════════════════════════════════════════
+       MAIN CONTENT
+  ════════════════════════════════════════════ -->
+  <main class="main-content" id="main-content">
+
+    <!-- ─── AUTH SCREEN ─── -->
+    <div id="auth-screen" class="auth-screen" style="display:none;">
+      <div class="auth-bg-grid"></div>
+      <div class="auth-glow-orb orb1"></div>
+      <div class="auth-glow-orb orb2"></div>
+      <div class="auth-glow-orb orb3"></div>
+
+      <div class="auth-hero">
+        <!-- Left side hero text (visible on large screens) -->
+        <div class="auth-hero-left">
+          <h1 class="auth-hero-tagline">
+            Your Skills,<br><span>Verified & Trusted</span>
+          </h1>
+          <p class="auth-hero-desc">
+            India's first NEP 2020-aligned AI platform for skill verification,
+            internship management, and digital credential passports.
+          </p>
+          <div class="auth-feature-list">
+            <div class="auth-feature-item">
+              <div class="feature-icon purple"><i class="fa-solid fa-passport"></i></div>
+              <span>Digital Skill Passport with QR verification</span>
+            </div>
+            <div class="auth-feature-item">
+              <div class="feature-icon teal"><i class="fa-solid fa-brain"></i></div>
+              <span>AI-powered skill assessment & badge awards</span>
+            </div>
+            <div class="auth-feature-item">
+              <div class="feature-icon gold"><i class="fa-solid fa-briefcase"></i></div>
+              <span>Credit-linked internship portal (NEP compliant)</span>
+            </div>
+            <div class="auth-feature-item">
+              <div class="feature-icon violet"><i class="fa-solid fa-chart-line"></i></div>
+              <span>Live analytics for colleges & industry partners</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Auth card -->
+        <div class="auth-card glass-card">
+          <div class="auth-logo">
+            <div class="auth-logo-icon">
+              <i class="fa-solid fa-passport"></i>
+            </div>
+            <h1 class="auth-title">SkillPassport</h1>
+            <p class="auth-subtitle">AI Internship & Skill Verification Platform</p>
+          </div>
+
+          <!-- Auth tabs -->
+          <div class="auth-tabs">
+            <button class="auth-tab active" data-tab="login">Sign In</button>
+            <button class="auth-tab" data-tab="register">Register</button>
+          </div>
+
+          <!-- ─── LOGIN FORM ─── -->
+          <form id="login-form" class="auth-form">
+            <div class="form-group">
+              <label class="form-label"><i class="fa-solid fa-envelope"></i> Email Address</label>
+              <input type="email" class="form-input" id="login-email" placeholder="you@example.com" autocomplete="email" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label"><i class="fa-solid fa-lock"></i> Password</label>
+              <div class="input-password-wrap">
+                <input type="password" class="form-input" id="login-password" placeholder="••••••••" autocomplete="current-password" required />
+                <button type="button" class="toggle-pass-btn" data-target="login-password">
+                  <i class="fa-regular fa-eye"></i>
+                </button>
+              </div>
+            </div>
+            <button type="submit" class="btn-primary btn-full" id="login-submit-btn">
+              <i class="fa-solid fa-arrow-right-to-bracket"></i> Sign In
+            </button>
+            <p class="text-center text-subtle" style="font-size:0.78rem;">
+              Demo: <strong style="color:var(--text-muted);">student1@demo.com</strong> / <strong style="color:var(--text-muted);">demo123</strong>
+              &nbsp;·&nbsp;
+              <span style="color:var(--primary);cursor:pointer;text-decoration:underline;" onclick="openForgotPasswordModal()">Forgot password?</span>
+            </p>
+          </form>
+
+          <!-- ─── REGISTER FORM ─── -->
+          <form id="register-form" class="auth-form" style="display:none;">
+            <div class="form-group">
+              <label class="form-label">I am registering as</label>
+              <div class="role-select-group">
+                <label class="role-option active" data-role="student">
+                  <input type="radio" name="reg-role" value="student" checked />
+                  <span class="role-icon"><i class="fa-solid fa-user-graduate"></i></span>
+                  <span>Student</span>
+                </label>
+                <label class="role-option" data-role="college">
+                  <input type="radio" name="reg-role" value="college" />
+                  <span class="role-icon"><i class="fa-solid fa-building-columns"></i></span>
+                  <span>College</span>
+                </label>
+                <label class="role-option" data-role="industry">
+                  <input type="radio" name="reg-role" value="industry" />
+                  <span class="role-icon"><i class="fa-solid fa-briefcase"></i></span>
+                  <span>Industry</span>
+                </label>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label"><i class="fa-solid fa-envelope"></i> Email Address</label>
+              <input type="email" class="form-input" id="reg-email" placeholder="you@example.com" autocomplete="email" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label"><i class="fa-solid fa-lock"></i> Password</label>
+              <div class="input-password-wrap">
+                <input type="password" class="form-input" id="reg-password" placeholder="Min. 6 characters" autocomplete="new-password" required />
+                <button type="button" class="toggle-pass-btn" data-target="reg-password">
+                  <i class="fa-regular fa-eye"></i>
+                </button>
+              </div>
+            </div>
+            <!-- Dynamic fields injected here based on role -->
+            <div id="reg-dynamic-fields"></div>
+            <button type="submit" class="btn-primary btn-full" id="reg-submit-btn">
+              <i class="fa-solid fa-user-plus"></i> Create Account
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── APP CONTENT (after login) ─── -->
+    <div id="app-content" style="display:none;">
+      <div class="tab-content-area">
+        <div id="tab-content"></div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ════════════════════════════════════════════
+       GLOBAL MODAL
+  ════════════════════════════════════════════ -->
+  <div class="modal-overlay" id="global-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="global-modal-title">
+    <div class="modal-box glass-card" id="global-modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title" id="global-modal-title">Dialog</h3>
+        <button class="btn-ghost btn-icon" id="close-global-modal" aria-label="Close">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="modal-body" id="global-modal-body"></div>
+      <div class="modal-footer" id="global-modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════
+       TOAST CONTAINER
+  ════════════════════════════════════════════ -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <!-- ════════════════════════════════════════════
+       DEMO QUICK LOGIN FAB
+  ════════════════════════════════════════════ -->
+  <div class="demo-fab" id="demo-fab">
+    <div class="demo-fab-menu" id="demo-fab-menu" style="display:none;">
+      <div class="demo-fab-label"><i class="fa-solid fa-bolt" style="margin-right:4px;"></i> Quick Demo Login</div>
+      <button class="demo-role-btn" data-email="student1@demo.com" data-pass="demo123">
+        <i class="fa-solid fa-user-graduate" style="color:var(--primary);"></i> Student (Priya)
+      </button>
+      <button class="demo-role-btn" data-email="college@demo.com" data-pass="demo123">
+        <i class="fa-solid fa-building-columns" style="color:var(--secondary);"></i> College Admin
+      </button>
+      <button class="demo-role-btn" data-email="industry@demo.com" data-pass="demo123">
+        <i class="fa-solid fa-briefcase" style="color:var(--gold);"></i> Industry (TechCorp)
+      </button>
+    </div>
+    <button class="demo-fab-btn" id="demo-fab-toggle" aria-label="Quick Demo Login">
+      <i class="fa-solid fa-bolt"></i>
+      <span>Demo</span>
+    </button>
+  </div>
+
+  <!-- ════════════════════════════════════════════
+       API STATUS INDICATOR STYLES (inline)
+  ════════════════════════════════════════════ -->
+  <style>
+    .api-status-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--warning); flex-shrink: 0;
+      transition: background 0.5s ease;
+      box-shadow: 0 0 6px currentColor;
+    }
+    .api-status-dot.online  { background: var(--success); box-shadow: 0 0 8px var(--success); }
+    .api-status-dot.offline { background: var(--danger);  box-shadow: 0 0 8px var(--danger); }
+  </style>
+
+  <!-- ════════════════════════════════════════════
+       SCRIPTS — ORDER MATTERS
+  ════════════════════════════════════════════ -->
+  <script src="js/api.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/student.js"></script>
+  <script src="js/college.js"></script>
+  <script src="js/industry.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

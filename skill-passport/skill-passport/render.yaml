@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: skillpassport-api
+    env: python
+    region: singapore   # Asia-Pacific — closest to India
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn wsgi:app --config gunicorn.conf.py
+    envVars:
+      - key: FLASK_ENV
+        value: production
+      - key: PYTHON_VERSION
+        value: 3.11.0
+      - key: SECRET_KEY
+        generateValue: true        # Render auto-generates a secure value
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: FRONTEND_URL
+        value: https://skillpassport.netlify.app   # update after Netlify deploy
+    healthCheckPath: /api/health
+    autoDeploy: true
